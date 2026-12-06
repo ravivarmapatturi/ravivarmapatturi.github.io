@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ravivarma Patturi - Resume</title>
+<style>
+  @page { size: A4; margin: 13mm 15mm 12mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.38; color: #111; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 2pt; letter-spacing: .3pt; }
+  .headline { font-size: 10.5pt; font-weight: bold; color: #1d4e89; margin: 0 0 3pt; }
+  .contact { font-size: 9.3pt; margin: 0; }
+  .contact a { color: #111; text-decoration: none; }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .8pt; color: #1d4e89; border-bottom: 1px solid #1d4e89; padding-bottom: 1pt; margin: 11pt 0 5pt; }
+  p { margin: 0 0 4pt; }
+  .role { display: flex; justify-content: space-between; font-weight: bold; margin-top: 6pt; }
+  .org { font-style: italic; margin: 0 0 2pt; }
+  .sub { font-weight: bold; font-size: 9.6pt; margin: 5pt 0 1pt; }
+  ul { margin: 1pt 0 3pt; padding-left: 15pt; }
+  li { margin: 0 0 2pt; }
+  .skills p { margin: 0 0 2.5pt; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Ravivarma Patturi</h1>
+<p class="headline">Machine Learning Engineer | Healthcare Payer AI | Drug Discovery | LLM Agents and RAG</p>
+<p class="contact">Bengaluru, India | +91 89194 11528 | patturiravivarma@gmail.com | linkedin.com/in/ravivarma-patturi | github.com/ravivarmapatturi | ravivarmapatturi.github.io</p>
+
+<h2>Summary</h2>
+<p>Machine learning engineer with 4 years of experience turning research into production AI systems. Builds LLM agents, retrieval and knowledge-graph systems for U.S. healthcare payers, covering claims adjudication, benefits extraction and medical code mapping. Previously did 3 years of AI research for drug discovery and materials: molecule generation, property prediction, docking and molecular dynamics automation. Known for fast proof-of-concept to production delivery and for cutting the cost of LLM systems without losing auditability.</p>
+
+<h2>Experience</h2>
+
+<div class="role"><span>AI Engineer, Autonomize AI</span><span>Feb 2026 to Present</span></div>
+<p class="org">Healthcare AI company serving U.S. health plans (payers)</p>
+
+<p class="sub">Claims adjudication: SOP Reasoner</p>
+<ul>
+  <li>Replaced an LLM-only adjudication flow that was non-deterministic and cost about $1 per claim with a knowledge-graph approach: LLMs convert payer SOP documents into a graph of conditional rules once, and an adjudication agent traverses the graph for each claim.</li>
+  <li>Cut adjudication cost by 80% and reduced latency, while returning Approve, Deny or Pend decisions with a step-by-step rule trace that auditors can review.</li>
+</ul>
+
+<p class="sub">Benefits digitization and medical code coverage</p>
+<ul>
+  <li>Delivered a working proof of concept for a large U.S. health plan in 14 days; the client converted it into a funded production project, which I now lead technically.</li>
+  <li>Built the extraction pipeline that turns Certificates of Coverage and Summary Plan Descriptions into structured benefit data, combining PDF parsing for text with LLM-based table extraction.</li>
+  <li>Designed hierarchy-aware retrieval that maps plain-English service descriptions to the correct node in the CPT and HCPCS code trees, then classifies coverage as covered, conditional or not covered. Extraction is complete and coverage mapping is in client UAT.</li>
+  <li>Reduced token cost per document through targeted retrieval, prompt compression and model routing.</li>
+</ul>
+
+<p class="sub">Agent platform (Genesis AI Studio)</p>
+<ul>
+  <li>Researched and implemented a Recursive Language Model (RLM) agent strategy, where a master model delegates to sub-models, so agents can reason over documents longer than the context window; shipped it beside the existing ReAct and Plan-and-Execute strategies.</li>
+  <li>Built Temporal-based orchestration for durable, retryable execution of production agents.</li>
+</ul>
+
+<p class="sub">Search and classification</p>
+<ul>
+  <li>Indexed 70,000+ clinical concepts in Azure AI Search and improved retrieval relevance with cross-encoder reranking; built an NLP service that turns business requests into structured query expressions, removing manual campaign setup work.</li>
+  <li>Built a ModernBERT inquiry classifier, handling class imbalance with synthetic data and oversampling.</li>
+</ul>
+
+<div class="role"><span>AI Research Engineer, Boltzmann Labs</span><span>Jul 2023 to Jan 2026</span></div>
+<p class="org">AI for drug discovery, materials and semiconductors</p>
+<ul>
+  <li>Drug discovery: ran and adapted open-source generative models to generate small molecules and identify hit and lead candidates; trained property-prediction models and automated docking and molecular dynamics workflows.</li>
+  <li>Built a GPU-accelerated GROMACS and OpenMM simulation pipeline, served as a FastAPI microservice on AWS EKS, cutting setup time by 40% and raising pipeline throughput by 30%.</li>
+  <li>Battery management: built RNN, LSTM and GRU models, including a from-scratch implementation, to predict state of charge and state of health from current, voltage and temperature; quantization made the model 50% smaller and 2x faster with under 1.2% MAPE change, suitable for edge devices.</li>
+  <li>Fine-tuned LLaMA-3.2-1B with LoRA on NVIDIA L40S GPUs to generate chemically valid crystal structures, and built a RAG system over battery research literature.</li>
+  <li>Built an LLM agent that reads IC specifications and drafts coverage-aligned verification test plans for Cadence Xcelium UVM flows; benchmarked open and proprietary LLMs on task success.</li>
+</ul>
+
+<div class="role"><span>Deep Learning Research Intern, Boltzmann Labs</span><span>Nov 2022 to Jun 2023</span></div>
+<ul>
+  <li>Implemented multi-objective optimization for small-molecule design in the Boltchem drug discovery platform.</li>
+</ul>
+
+<h2>Selected Projects</h2>
+<ul>
+  <li><b>Neural Mastery</b> (neuralmasteryai.com): AI and ML learning platform I built and run, with interactive visual lessons, in-browser coding practice and an interview practice bank; companion YouTube channel teaching ML in Telugu.</li>
+  <li><b>On-device English to Telugu speech translation:</b> speech recognition, translation and speech synthesis running fully in the browser (Whisper, IndicTrans2, MMS-TTS on WebGPU); fine-tuned models published on Hugging Face.</li>
+  <li><b>Traffic volume prediction:</b> Top 10 finish, MachineHack Great Indian Hackathon 2024 (XGBoost with weather, time and holiday features).</li>
+</ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>LLMs and agents:</b> LLM agents, multi-agent systems, ReAct, tool calling, RAG, hybrid search, reranking, knowledge graphs, DSPy, LoRA and QLoRA fine-tuning, LangGraph, LangChain, LlamaIndex</p>
+  <p><b>Machine learning:</b> PyTorch, Hugging Face Transformers, scikit-learn, XGBoost, RNN and LSTM, CNNs, ModernBERT, quantization, ONNX</p>
+  <p><b>Engineering and MLOps:</b> Python, FastAPI, Temporal, Docker, Kubernetes (AWS EKS), AWS, Azure AI Search, ChromaDB, Git, Linux, SQL</p>
+  <p><b>Domains:</b> U.S. healthcare payers (claims, benefits, CPT, HCPCS, ICD), drug discovery (molecule generation, docking, molecular dynamics), battery modelling</p>
+</div>
+
+<h2>Education</h2>
+<div class="role" style="margin-top:0"><span>B.Tech, Electronics and Communication Engineering, RGUKT (CGPA 9.0)</span><span>2019 to 2023</span></div>
+<p>Certifications: Gen AI Pinnacle Program (Analytics Vidhya), Neural Networks and Deep Learning (Coursera). Top 100 on Deep-ML.</p>
+
+</body>
+</html>
