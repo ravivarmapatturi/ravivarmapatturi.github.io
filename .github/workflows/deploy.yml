@@ -1,39 +1,95 @@
 name: Deploy portfolio
 
-# Builds the Astro site and publishes dist/ to the gh-pages branch, which is
-# what GitHub Pages serves for this repository (Settings > Pages > gh-pages).
+# Pull requests: build and check only.
+# Push to main: rebuild the resume PDF from resume/resume.html, build the Astro
+# site, check links, publish dist/ to gh-pages (what GitHub Pages serves),
+# then smoke-test the live site.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "redesign-shots/**"
+      - "LICENSE"
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "redesign-shots/**"
+      - "LICENSE"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  # A newer push to the same branch supersedes an older run.
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
+
       - name: Install dependencies
-        run: npm ci
-      - name: Build site with Astro
+        run: npm ci --no-audit --no-fund
+
+      - name: Build resume PDF from HTML source
+        # Chrome is preinstalled on GitHub's Ubuntu runners.
+        run: |
+          google-chrome --headless=new --no-sandbox --no-pdf-header-footer \
+            --print-to-pdf=public/assets/pdf/Ravivarma_Patturi_Resume.pdf resume/resume.html
+          test -s public/assets/pdf/Ravivarma_Patturi_Resume.pdf
+          pdfinfo public/assets/pdf/Ravivarma_Patturi_Resume.pdf | grep Pages || true
+
+      - name: Build site
         run: npm run build
-      - name: Keep GitHub Pages from running Jekyll on the output
+
+      - name: Check links and assets
+        run: node scripts/check-links.mjs
+
+      - name: Keep GitHub Pages from running Jekyll
         run: touch dist/.nojekyll
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 3
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+
       - name: Publish to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: dist
           branch: gh-pages
           clean: true
+          single-commit: true
+
+      - name: Smoke-test the live site
+        run: |
+          for i in $(seq 1 18); do
+            if curl -fsS -o /dev/null https://ravivarmapatturi.github.io/ &&
+               curl -fsS -o /dev/null https://ravivarmapatturi.github.io/assets/pdf/Ravivarma_Patturi_Resume.pdf; then
+              echo "Live site and resume are reachable"; exit 0
+            fi
+            sleep 10
+          done
+          echo "Live site did not respond in time"; exit 1
