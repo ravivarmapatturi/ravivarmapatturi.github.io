@@ -31,9 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -58,7 +58,7 @@ jobs:
       - name: Keep GitHub Pages from running Jekyll
         run: touch dist/.nojekyll
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: site
           path: dist
@@ -70,7 +70,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/download-artifact@v4
+      # The publish action needs a git checkout to push gh-pages from.
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
         with:
           name: site
           path: dist
