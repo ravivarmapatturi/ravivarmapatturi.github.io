@@ -41,13 +41,16 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Build resume PDF from HTML source
-        # Chrome is preinstalled on GitHub's Ubuntu runners.
+      - name: Compile resume PDF from LaTeX (Jake's Resume template)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: resume.tex
+          working_directory: resume
+
+      - name: Publish compiled resume to the site's assets
         run: |
-          google-chrome --headless=new --no-sandbox --no-pdf-header-footer \
-            --print-to-pdf=public/assets/pdf/Ravivarma_Patturi_Resume.pdf resume/resume.html
-          test -s public/assets/pdf/Ravivarma_Patturi_Resume.pdf
-          pdfinfo public/assets/pdf/Ravivarma_Patturi_Resume.pdf | grep Pages || true
+          test -s resume/resume.pdf
+          cp resume/resume.pdf public/assets/pdf/Ravivarma_Patturi_Resume.pdf
 
       - name: Build site
         run: npm run build

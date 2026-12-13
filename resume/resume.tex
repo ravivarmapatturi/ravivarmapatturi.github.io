@@ -1,0 +1,202 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Ravivarma Patturi} \\ \vspace{1pt}
+    \small Machine Learning Engineer $|$ Healthcare Payer AI $|$ Drug Discovery $|$ LLM Agents and RAG \\ \vspace{1pt}
+    \small Bengaluru, India $|$ +91 89194 11528 $|$ \href{mailto:patturiravivarma@gmail.com}{\underline{patturiravivarma@gmail.com}} $|$
+    \href{https://linkedin.com/in/ravivarma-patturi}{\underline{linkedin.com/in/ravivarma-patturi}} $|$
+    \href{https://github.com/ravivarmapatturi}{\underline{github.com/ravivarmapatturi}} $|$
+    \href{https://ravivarmapatturi.github.io}{\underline{ravivarmapatturi.github.io}}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{Machine learning engineer with 4 years of experience turning research into production AI systems. Builds LLM agents, retrieval and knowledge-graph systems for U.S. healthcare payers, covering claims adjudication, benefits extraction and medical code mapping. Previously did 3 years of AI research for drug discovery and materials: molecule generation, property prediction, docking and molecular dynamics automation. Known for fast proof-of-concept to production delivery and for cutting the cost of LLM systems without losing auditability.}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {AI Engineer}{Feb 2026 -- Present}
+      {Autonomize AI, healthcare AI for U.S. health plans (payers)}{Bengaluru, India}
+      \resumeItemListStart
+        \resumeItem{\textbf{Claims adjudication (SOP Reasoner):} replaced an LLM-only adjudication flow that was non-deterministic and cost about \$1 per claim with a knowledge-graph approach: LLMs convert payer SOP documents into a graph of conditional rules once, and an adjudication agent traverses the graph for each claim.}
+        \resumeItem{Cut adjudication cost by 80\% and reduced latency, while returning Approve, Deny or Pend decisions with a step-by-step rule trace that auditors can review.}
+        \resumeItem{\textbf{Benefits digitization:} delivered a working proof of concept for a large U.S. health plan in 14 days; the client converted it into a funded production project, which I now lead technically.}
+        \resumeItem{Built the extraction pipeline that turns Certificates of Coverage and Summary Plan Descriptions into structured benefit data, combining PDF parsing for text with LLM-based table extraction.}
+        \resumeItem{Designed hierarchy-aware retrieval that maps plain-English service descriptions to the correct node in the CPT and HCPCS code trees, then classifies coverage as covered, conditional or not covered. Extraction is complete and coverage mapping is in client UAT.}
+        \resumeItem{Reduced token cost per document through targeted retrieval, prompt compression and model routing.}
+        \resumeItem{\textbf{Agent platform (Genesis AI Studio):} researched and implemented a Recursive Language Model (RLM) agent strategy, where a master model delegates to sub-models, so agents can reason over documents longer than the context window; shipped it beside the existing ReAct and Plan-and-Execute strategies.}
+        \resumeItem{Built Temporal-based orchestration for durable, retryable execution of production agents.}
+        \resumeItem{\textbf{Search and classification:} indexed 70,000+ clinical concepts in Azure AI Search and improved retrieval relevance with cross-encoder reranking; built an NLP service that turns business requests into structured query expressions, removing manual campaign setup work.}
+        \resumeItem{Built a ModernBERT inquiry classifier, handling class imbalance with synthetic data and oversampling.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {AI Research Engineer}{Jul 2023 -- Jan 2026}
+      {Boltzmann Labs, AI for drug discovery, materials and semiconductors}{India}
+      \resumeItemListStart
+        \resumeItem{\textbf{Drug discovery:} ran and adapted open-source generative models to generate small molecules and identify hit and lead candidates; trained property-prediction models and automated docking and molecular dynamics workflows.}
+        \resumeItem{Built a GPU-accelerated GROMACS and OpenMM simulation pipeline, served as a FastAPI microservice on AWS EKS, cutting setup time by 40\% and raising pipeline throughput by 30\%.}
+        \resumeItem{\textbf{Battery management:} built RNN, LSTM and GRU models, including a from-scratch implementation, to predict state of charge and state of health from current, voltage and temperature; quantization made the model 50\% smaller and 2x faster with under 1.2\% MAPE change, suitable for edge devices.}
+        \resumeItem{Fine-tuned LLaMA-3.2-1B with LoRA on NVIDIA L40S GPUs to generate chemically valid crystal structures, and built a RAG system over battery research literature.}
+        \resumeItem{Built an LLM agent that reads IC specifications and drafts coverage-aligned verification test plans for Cadence Xcelium UVM flows; benchmarked open and proprietary LLMs on task success.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Deep Learning Research Intern}{Nov 2022 -- Jun 2023}
+      {Boltzmann Labs}{India}
+      \resumeItemListStart
+        \resumeItem{Implemented multi-objective optimization for small-molecule design in the Boltchem drug discovery platform.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Neural Mastery} $|$ \emph{React, TypeScript, Pyodide, Python}}{\href{https://neuralmasteryai.com}{\underline{neuralmasteryai.com}}}
+          \resumeItemListStart
+            \resumeItem{AI and ML learning platform I built and run, with interactive visual lessons, in-browser coding practice and an interview practice bank; companion YouTube channel teaching ML in Telugu.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{On-device English to Telugu Speech Translation} $|$ \emph{Whisper, IndicTrans2, MMS-TTS, WebGPU}}{}
+          \resumeItemListStart
+            \resumeItem{Speech recognition, translation and speech synthesis running fully in the browser; fine-tuned models published on Hugging Face.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Traffic Volume Prediction} $|$ \emph{XGBoost, feature engineering}}{2024}
+          \resumeItemListStart
+            \resumeItem{Top 10 finish, MachineHack Great Indian Hackathon 2024, using weather, time and holiday features.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{LLMs and Agents}{: LLM agents, multi-agent systems, ReAct, tool calling, RAG, hybrid search, reranking, knowledge graphs, DSPy, LoRA and QLoRA fine-tuning, LangGraph, LangChain, LlamaIndex} \\
+     \textbf{Machine Learning}{: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost, RNN and LSTM, CNNs, ModernBERT, quantization, ONNX} \\
+     \textbf{Engineering and MLOps}{: Python, FastAPI, Temporal, Docker, Kubernetes (AWS EKS), AWS, Azure AI Search, ChromaDB, Git, Linux, SQL} \\
+     \textbf{Domains}{: U.S. healthcare payers (claims, benefits, CPT, HCPCS, ICD), drug discovery (molecule generation, docking, molecular dynamics), battery modelling}
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Rajiv Gandhi University of Knowledge Technologies (RGUKT)}{2019 -- 2023}
+      {B.Tech, Electronics and Communication Engineering, CGPA 9.0}{India}
+  \resumeSubHeadingListEnd
+\small{Certifications: Gen AI Pinnacle Program (Analytics Vidhya), Neural Networks and Deep Learning (Coursera). Top 100 on Deep-ML.}
+
+\end{document}

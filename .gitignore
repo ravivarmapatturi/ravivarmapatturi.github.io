@@ -5,3 +5,9 @@ node_modules/
 redesign-shots/
 .DS_Store
 AGY_BRIEF_PORTFOLIO.md
+resume/*.aux
+resume/*.log
+resume/*.out
+resume/*.fls
+resume/*.fdb_latexmk
+resume/resume.pdf
