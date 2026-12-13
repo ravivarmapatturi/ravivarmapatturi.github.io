@@ -108,53 +108,54 @@
 %----------HEADING----------
 \begin{center}
     \textbf{\Huge \scshape Ravivarma Patturi} \\ \vspace{1pt}
-    \small Machine Learning Engineer $|$ Healthcare Payer AI $|$ Drug Discovery $|$ LLM Agents and RAG \\ \vspace{1pt}
-    \small Bengaluru, India $|$ +91 89194 11528 $|$ \href{mailto:patturiravivarma@gmail.com}{\underline{patturiravivarma@gmail.com}} $|$
-    \href{https://linkedin.com/in/ravivarma-patturi}{\underline{linkedin.com/in/ravivarma-patturi}} $|$
-    \href{https://github.com/ravivarmapatturi}{\underline{github.com/ravivarmapatturi}} $|$
-    \href{https://ravivarmapatturi.github.io}{\underline{ravivarmapatturi.github.io}}
+    \large ML Engineer $|$ Research and Applied AI $|$ Healthcare Payers and Life Sciences \\ \vspace{3pt}
+    \small Bengaluru, India $|$ +91 89194 11528 $|$ \href{mailto:patturiravivarma@gmail.com}{\underline{patturiravivarma@gmail.com}} \\ \vspace{1pt}
+    \small \href{https://linkedin.com/in/ravivarma-patturi}{\underline{LinkedIn}} $|$
+    \href{https://github.com/ravivarmapatturi}{\underline{GitHub}} $|$
+    \href{https://huggingface.co/ravivarmapatturi}{\underline{Hugging Face}} $|$
+    \href{https://leetcode.com/u/ravivarmapatturi}{\underline{LeetCode}} $|$
+    \href{https://neuralmasteryai.com}{\underline{Neural Mastery}} $|$
+    \href{https://ravivarmapatturi.github.io}{\underline{Portfolio}}
 \end{center}
 
 %-----------SUMMARY-----------
 \section{Summary}
-\small{Machine learning engineer with 4 years of experience turning research into production AI systems. Builds LLM agents, retrieval and knowledge-graph systems for U.S. healthcare payers, covering claims adjudication, benefits extraction and medical code mapping. Previously did 3 years of AI research for drug discovery and materials: molecule generation, property prediction, docking and molecular dynamics automation. Known for fast proof-of-concept to production delivery and for cutting the cost of LLM systems without losing auditability.}
+\small{ML Engineer with 4 years of research and applied AI experience in healthcare payers and life sciences. Built a benefits digitization system for a U.S. healthcare payer, from proof of concept to production, that extracts plan benefits with 95\% accuracy and classifies each CPT and HCPCS code as covered, conditionally covered or not covered with 90\% accuracy. Also built a claims-adjudication reasoner that cut cost by 80\%, and added a new agentic reasoning pattern to the company's agent platform. Previously contributed to Boltchem, a small-molecule drug discovery product. Strong fundamentals in mathematics, machine learning and deep learning, applied equally to reading research and shipping production systems.}
 
 %-----------EXPERIENCE-----------
 \section{Experience}
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {AI Engineer}{Feb 2026 -- Present}
-      {Autonomize AI, healthcare AI for U.S. health plans (payers)}{Bengaluru, India}
+      {Machine Learning Engineer}{Feb 2026 -- Present}
+      {Autonomize AI, healthcare AI for U.S. healthcare payers}{Bengaluru, India}
       \resumeItemListStart
-        \resumeItem{\textbf{Claims adjudication (SOP Reasoner):} replaced an LLM-only adjudication flow that was non-deterministic and cost about \$1 per claim with a knowledge-graph approach: LLMs convert payer SOP documents into a graph of conditional rules once, and an adjudication agent traverses the graph for each claim.}
-        \resumeItem{Cut adjudication cost by 80\% and reduced latency, while returning Approve, Deny or Pend decisions with a step-by-step rule trace that auditors can review.}
-        \resumeItem{\textbf{Benefits digitization:} delivered a working proof of concept for a large U.S. health plan in 14 days; the client converted it into a funded production project, which I now lead technically.}
-        \resumeItem{Built the extraction pipeline that turns Certificates of Coverage and Summary Plan Descriptions into structured benefit data, combining PDF parsing for text with LLM-based table extraction.}
-        \resumeItem{Designed hierarchy-aware retrieval that maps plain-English service descriptions to the correct node in the CPT and HCPCS code trees, then classifies coverage as covered, conditional or not covered. Extraction is complete and coverage mapping is in client UAT.}
-        \resumeItem{Reduced token cost per document through targeted retrieval, prompt compression and model routing.}
-        \resumeItem{\textbf{Agent platform (Genesis AI Studio):} researched and implemented a Recursive Language Model (RLM) agent strategy, where a master model delegates to sub-models, so agents can reason over documents longer than the context window; shipped it beside the existing ReAct and Plan-and-Execute strategies.}
-        \resumeItem{Built Temporal-based orchestration for durable, retryable execution of production agents.}
-        \resumeItem{\textbf{Search and classification:} indexed 70,000+ clinical concepts in Azure AI Search and improved retrieval relevance with cross-encoder reranking; built an NLP service that turns business requests into structured query expressions, removing manual campaign setup work.}
-        \resumeItem{Built a ModernBERT inquiry classifier, handling class imbalance with synthetic data and oversampling.}
+        \resumeItem{\textbf{Benefits digitization:} delivered a \textbf{14-day} proof of concept for a large U.S. healthcare payer that became a full-scale production project; now leading its production development.}
+        \resumeItem{Built LLM-based extraction of plan benefits from COCs and SPDs at \textbf{95\%} accuracy, and hierarchy-aware retrieval that determines CPT and HCPCS code coverage (covered, conditionally covered, not covered) at \textbf{90\%} accuracy.}
+        \resumeItem{\textbf{Claims adjudication (SOP Reasoner):} built LLM-compiled procedural decision graphs from payer SOPs, signed off by the clinical team and executed deterministically to return Approve, Deny or Route-to-human decisions with full rule traces.}
+        \resumeItem{Cut cost per claim by \textbf{80\%} compared with the previous LLM-only approach (about \$1 per claim), with reproducible, auditable decisions.}
+        \resumeItem{\textbf{Agent platform (Genesis AI Studio):} implemented a Recursive Language Model (RLM) strategy that answers questions over documents of \textbf{1M+ tokens} using sandboxed code execution and sub-LLM calls.}
+        \resumeItem{\textbf{Care campaign cohort builder:} replaced a drag-and-drop rule builder with natural-language cohort definitions, using clinical entity recognition, hybrid retrieval over 70,000+ clinical concepts (BGE-large, Azure AI Search), cross-encoder reranking and LLM expression generation.}
+        \resumeItem{\textbf{Member inquiry classification:} built a ModernBERT classifier for inquiry category and subtype across claims and appeals, handling class imbalance with oversampling and synthetic data.}
       \resumeItemListEnd
 
     \resumeSubheading
       {AI Research Engineer}{Jul 2023 -- Jan 2026}
       {Boltzmann Labs, AI for drug discovery, materials and semiconductors}{India}
       \resumeItemListStart
-        \resumeItem{\textbf{Drug discovery:} ran and adapted open-source generative models to generate small molecules and identify hit and lead candidates; trained property-prediction models and automated docking and molecular dynamics workflows.}
-        \resumeItem{Built a GPU-accelerated GROMACS and OpenMM simulation pipeline, served as a FastAPI microservice on AWS EKS, cutting setup time by 40\% and raising pipeline throughput by 30\%.}
-        \resumeItem{\textbf{Battery management:} built RNN, LSTM and GRU models, including a from-scratch implementation, to predict state of charge and state of health from current, voltage and temperature; quantization made the model 50\% smaller and 2x faster with under 1.2\% MAPE change, suitable for edge devices.}
-        \resumeItem{Fine-tuned LLaMA-3.2-1B with LoRA on NVIDIA L40S GPUs to generate chemically valid crystal structures, and built a RAG system over battery research literature.}
-        \resumeItem{Built an LLM agent that reads IC specifications and drafts coverage-aligned verification test plans for Cadence Xcelium UVM flows; benchmarked open and proprietary LLMs on task success.}
+        \resumeItem{\textbf{Battery management system modelling:} built RNN, LSTM and GRU models in PyTorch, later re-implemented from scratch, reaching \textbf{99\%} reliability in state-of-charge prediction; quantization cut model size by \textbf{50\%} and latency by \textbf{2x} with under 1.2\% MAPE change, enabling real-time edge deployment.}
+        \resumeItem{Designed a physics-informed surrogate model that improved the interpretability of battery behaviour.}
+        \resumeItem{\textbf{LLM agent for RTL verification:} built an agentic workflow that extracts functional intent from IC specifications and generates coverage-aligned test plans, integrated into Cadence Xcelium UVM flows to cut manual verification effort; benchmarked open and proprietary LLMs.}
+        \resumeItem{\textbf{Molecular property prediction:} built end-to-end ML and DL pipelines (preprocessing, feature selection, hyperparameter optimization) for property prediction, molecular screening and similarity search.}
+        \resumeItem{\textbf{Battery chemistry GenAI:} built a RAG system (LangChain, Mistral, ChromaDB) over battery research data, and fine-tuned LLaMA-3.2-1B with LoRA on NVIDIA L40S GPUs to generate chemically valid crystal structures.}
+        \resumeItem{\textbf{Molecular dynamics automation:} built a GPU-accelerated, Dockerized GROMACS and OpenMM pipeline for protein-ligand simulations, deployed as a FastAPI service on AWS EKS; cut setup time by 40\% and raised workflow efficiency by 30\%.}
       \resumeItemListEnd
 
     \resumeSubheading
       {Deep Learning Research Intern}{Nov 2022 -- Jun 2023}
       {Boltzmann Labs}{India}
       \resumeItemListStart
-        \resumeItem{Implemented multi-objective optimization for small-molecule design in the Boltchem drug discovery platform.}
+        \resumeItem{Contributed ML models to Boltchem, a small-molecule drug discovery platform, and researched and implemented multi-objective optimization to improve several molecular properties at once.}
       \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -163,14 +164,20 @@
 \section{Projects}
     \resumeSubHeadingListStart
       \resumeProjectHeading
-          {\textbf{Neural Mastery} $|$ \emph{React, TypeScript, Pyodide, Python}}{\href{https://neuralmasteryai.com}{\underline{neuralmasteryai.com}}}
+          {\textbf{Neural Mastery} $|$ \emph{Claude Code, Codex, Antigravity, React, TypeScript}}{\href{https://neuralmasteryai.com}{\underline{neuralmasteryai.com}}}
           \resumeItemListStart
-            \resumeItem{AI and ML learning platform I built and run, with interactive visual lessons, in-browser coding practice and an interview practice bank; companion YouTube channel teaching ML in Telugu.}
+            \resumeItem{Side project to keep up with new AI techniques by learning them visually: interactive ML lessons and in-browser Python practice, shared free with the learning community.}
+            \resumeItem{Built mainly with AI coding agents (Claude Code, Codex, Antigravity), with me planning the work and reviewing and verifying the generated code.}
           \resumeItemListEnd
       \resumeProjectHeading
-          {\textbf{On-device English to Telugu Speech Translation} $|$ \emph{Whisper, IndicTrans2, MMS-TTS, WebGPU}}{}
+          {\textbf{Financial Performance Reporting Agent} $|$ \emph{LangGraph, OpenAI, Tavily, Streamlit}}{}
           \resumeItemListStart
-            \resumeItem{Speech recognition, translation and speech synthesis running fully in the browser; fine-tuned models published on Hugging Face.}
+            \resumeItem{Agent that analyses company financials, writes narrative insights and benchmarks competitors through web search, with CSV upload and feedback-driven refinement.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Regulatory QA Assistant} $|$ \emph{GPT-4o, hybrid retrieval, Kubernetes}}{}
+          \resumeItemListStart
+            \resumeItem{RAG assistant with hybrid retrieval, query rewriting and conversation memory, containerized and deployed on Kubernetes.}
           \resumeItemListEnd
       \resumeProjectHeading
           {\textbf{Traffic Volume Prediction} $|$ \emph{XGBoost, feature engineering}}{2024}
@@ -179,14 +186,27 @@
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
+%-----------AWARDS-----------
+\section{Awards and Recognition}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{The Automagician Award}, Autonomize AI (2026): recognised for simplifying complex work and driving innovation and initiative. \href{https://www.linkedin.com/in/ravivarma-patturi/overlay/Honor/701068528/treasury/?profileId=ACoAADGmkXYBUtiP1SSMwyRbHAQGBAdUXhJU5So}{\underline{View award}}
+    }}
+ \end{itemize}
+
 %-----------SKILLS-----------
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{LLMs and Agents}{: LLM agents, multi-agent systems, ReAct, tool calling, RAG, hybrid search, reranking, knowledge graphs, DSPy, LoRA and QLoRA fine-tuning, LangGraph, LangChain, LlamaIndex} \\
-     \textbf{Machine Learning}{: PyTorch, Hugging Face Transformers, scikit-learn, XGBoost, RNN and LSTM, CNNs, ModernBERT, quantization, ONNX} \\
-     \textbf{Engineering and MLOps}{: Python, FastAPI, Temporal, Docker, Kubernetes (AWS EKS), AWS, Azure AI Search, ChromaDB, Git, Linux, SQL} \\
-     \textbf{Domains}{: U.S. healthcare payers (claims, benefits, CPT, HCPCS, ICD), drug discovery (molecule generation, docking, molecular dynamics), battery modelling}
+     \textbf{Languages}{: Python, C, C++, SQL} \\
+     \textbf{LLMs and Agents}{: LLM agents, multi-agent systems, ReAct, Plan-and-Execute, Recursive Language Models (RLM), tool calling, Model Context Protocol (MCP), prompt engineering, DSPy, LangGraph, LangChain, LlamaIndex} \\
+     \textbf{Retrieval and NLP}{: RAG, hybrid search, embeddings (BGE), cross-encoder reranking, named entity recognition, LLM-based document extraction, ModernBERT, spaCy, NLTK} \\
+     \textbf{Fine-tuning and Inference}{: LoRA, QLoRA, quantization, ONNX, transformers.js, WebGPU} \\
+     \textbf{Machine Learning}{: PyTorch, TensorFlow, Hugging Face Transformers, scikit-learn, XGBoost, RNN, LSTM, GRU, CNNs, autoencoders, physics-informed models} \\
+     \textbf{Evaluation and Observability}{: LLM evaluation (golden sets, LLM-as-judge, Ragas, DeepEval), precision, recall, F1, Langfuse, LangSmith} \\
+     \textbf{Engineering and MLOps}{: FastAPI, Temporal, Docker, Kubernetes (AWS EKS), AWS, Azure AI Search, ChromaDB, vLLM, MLflow, CI/CD (GitHub Actions), Git, Linux, Streamlit} \\
+     \textbf{AI Coding Tools}{: Claude Code, Codex, Antigravity} \\
+     \textbf{Domains}{: healthcare payers (claims adjudication, benefits, CPT, HCPCS, ICD), life sciences (drug discovery, molecular property prediction, molecular dynamics with GROMACS and OpenMM), battery modelling, semiconductor verification (UVM)}
     }}
  \end{itemize}
 
@@ -197,6 +217,22 @@
       {Rajiv Gandhi University of Knowledge Technologies (RGUKT)}{2019 -- 2023}
       {B.Tech, Electronics and Communication Engineering, CGPA 9.0}{India}
   \resumeSubHeadingListEnd
-\small{Certifications: Gen AI Pinnacle Program (Analytics Vidhya), Neural Networks and Deep Learning (Coursera). Top 100 on Deep-ML.}
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     Gen AI Pinnacle Program (Analytics Vidhya) $|$ Neural Networks and Deep Learning (Coursera) $|$ PyTorch for Deep Learning Bootcamp (Udemy)
+    }}
+ \end{itemize}
+
+%-----------LINKS-----------
+\section{Links}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \href{https://linkedin.com/in/ravivarma-patturi}{linkedin.com/in/ravivarma-patturi} $|$ \href{https://github.com/ravivarmapatturi}{github.com/ravivarmapatturi} $|$ \href{https://huggingface.co/ravivarmapatturi}{huggingface.co/ravivarmapatturi} \\
+     \href{https://leetcode.com/u/ravivarmapatturi}{leetcode.com/u/ravivarmapatturi} $|$ \href{https://neuralmasteryai.com}{neuralmasteryai.com} $|$ \href{https://ravivarmapatturi.github.io}{ravivarmapatturi.github.io}
+    }}
+ \end{itemize}
 
 \end{document}
